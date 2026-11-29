@@ -23,7 +23,7 @@ jobs:
           scripts/config --file out/.config -e MAC80211 -e ATH_COMMON -e ATH9K_HW -e ATH9K_COMMON -e ATH9K_HTC --set-str EXTRA_FIRMWARE htc_9271.fw --set-str EXTRA_FIRMWARE_DIR firmware
           make $OPTS olddefconfig
           grep -E "ATH9K|MAC80211=|EXTRA_FIRMWARE" out/.config
-          make $OPTS -j$(nproc)
+          make $OPTS -j$(nproc) > ../build.log 2>&1 || { echo ERRORS; grep -v objdump ../build.log | grep -i -E "error|\*\*\*|undefined|No rule" | tail -40; echo LAST-LINES; grep -v objdump ../build.log | tail -25; exit 1; }
       - name: Save kernel image
         uses: actions/upload-artifact@v4
         with:
