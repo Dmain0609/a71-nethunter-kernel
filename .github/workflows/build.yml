@@ -23,6 +23,7 @@ jobs:
           scripts/config --file out/.config -e MODULES -d MODULE_SIG_FORCE -e MAC80211 -e ATH_COMMON -e ATH9K_HW -e ATH9K_COMMON -m ATH9K_HTC --set-str EXTRA_FIRMWARE htc_9271.fw --set-str EXTRA_FIRMWARE_DIR firmware
           scripts/config --file out/.config -e ATH_COMMON -e ATH9K_HW -e ATH9K_COMMON -e ATH9K_HTC
           make $OPTS olddefconfig
+          sed -i -E 's/\b(htc_init|htc_connect_service|htc_send|htc_send_epid|htc_start|htc_stop|htc_sta_drain)\b/ath9k_\1/g' drivers/net/wireless/ath/ath9k/*.[ch]
           grep -E "ATH9K|MAC80211=|EXTRA_FIRMWARE|CONFIG_MODULES=" out/.config
           make $OPTS -j$(nproc) > ../build.log 2>&1 || { echo ERRORS; grep -v objdump ../build.log | grep -i -E "error|\*\*\*|undefined|No rule" | tail -40; echo LAST-LINES; grep -v objdump ../build.log | tail -25; exit 1; }
       - name: Save kernel image
