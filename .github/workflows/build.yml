@@ -31,3 +31,4 @@ jobs:
           path: |
             src/out/arch/arm64/boot/Image*
             src/out/drivers/net/wireless/ath/ath9k/ath9k_htc.ko
+            src/out/drivers/net/wireless/ath/**/*.ko
